@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlayGroundX - Agency & Manager Portal</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Screen Container -->
+    <!-- Login Screen Container -->
+    <div class="login-screen-container" id="login-screen">
+        <!-- Visual Banner Side -->
+        <div class="login-visual-panel">
+            <div class="visual-gradient-overlay"></div>
+            <div class="visual-content">
+                <div class="visual-badge"><i class="fa-solid fa-bolt"></i> PlayGroundX Suite</div>
+                <h1 class="visual-title">Powering the Creator Management Platform</h1>
+                <p class="visual-desc">Seamlessly recruit talent, automate contract revenue splits, monitor live rooms, and manage payout wallets instantly.</p>
+                
+                <!-- Floating Card 1: Creator Stats -->
+                <div class="floating-visual-card card-top-right">
+                    <img class="floating-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100" alt="Avatar">
+                    <div class="floating-info">
+                        <span class="floating-name">Bella Creator</span>
+                        <span class="floating-sub"><span class="dot-live"></span> 12.5k watching</span>
+                    </div>
+                    <span class="floating-metric">A: 10% / M: 20%</span>
+                </div>
+
+                <!-- Floating Card 2: Revenue Earnings -->
+                <div class="floating-visual-card card-bottom-left">
+                    <div class="floating-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <div class="floating-info">
+                        <span class="floating-name">Monthly Payouts</span>
+                        <span class="floating-sub">Platform total processed</span>
+                    </div>
+                    <span class="floating-metric" style="color: var(--success); font-weight: 800;">+$84,250</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Form Side -->
+        <div class="login-form-side">
+            <div class="login-box">
+                <div class="login-logo">
+                    <span class="logo-icon"><i class="fa-solid fa-gamepad"></i></span>
+                    <h2>PlayGround<span class="highlight">X</span> Portal</h2>
+                </div>
+                <p class="login-subtitle">Agency & Manager Management Portal</p>
+                
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" class="form-control" placeholder="name@playgroundx.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" style="margin-top: 10px;">Log In to Dashboard</button>
+                    
+                    <div class="quick-login-section" style="margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+                        <p style="font-size: 0.75rem; text-align: center; color: var(--text-muted); margin-bottom: 10px;">Quick Demo Login</p>
+                        <div style="display: flex; gap: 8px;">
+                            <button type="button" class="btn btn-secondary quick-login-btn" data-role="agency" style="flex: 1; font-size: 0.75rem; padding: 6px;">
+                                <span class="quick-btn-label">Agency</span>
+                            </button>
+                            <button type="button" class="btn btn-secondary quick-login-btn" data-role="manager" style="flex: 1; font-size: 0.75rem; padding: 6px;">
+                                <span class="quick-btn-label">Manager</span>
+                            </button>
+                            <button type="button" class="btn btn-secondary quick-login-btn" data-role="creator" style="flex: 1; font-size: 0.75rem; padding: 6px;">
+                                <span class="quick-btn-label">Creator</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <p style="font-size: 0.75rem; text-align: center; margin-top: 14px; color: var(--text-secondary);">
+                        Don't have an account? <a href="#" id="toggle-signup" style="color: var(--primary); text-decoration: none; font-weight: 600;">Sign Up</a>
+                    </p>
+                </form>
+
+                <form id="signup-form" style="display: none;">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" class="form-control" placeholder="e.g. John Manager" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email Address</label>
+                        <input type="email" id="signup-email" class="form-control" placeholder="name@playgroundx.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Select User Role</label>
+                        <div style="display: flex; gap: 8px; margin-top: 4px;">
+                            <label class="role-radio-label selected" style="flex: 1; text-align: center; padding: 8px; border: 1px solid var(--card-border); border-radius: var(--border-radius-sm); cursor: pointer; font-size: 0.75rem; display: block;">
+                                <input type="radio" name="signup-role" value="creator" checked style="display: none;">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Creator
+                            </label>
+                            <label class="role-radio-label" style="flex: 1; text-align: center; padding: 8px; border: 1px solid var(--card-border); border-radius: var(--border-radius-sm); cursor: pointer; font-size: 0.75rem; display: block;">
+                                <input type="radio" name="signup-role" value="manager" style="display: none;">
+                                <i class="fa-solid fa-user-tie"></i> Manager
+                            </label>
+                            <label class="role-radio-label" style="flex: 1; text-align: center; padding: 8px; border: 1px solid var(--card-border); border-radius: var(--border-radius-sm); cursor: pointer; font-size: 0.75rem; display: block;">
+                                <input type="radio" name="signup-role" value="agency" style="display: none;">
+                                <i class="fa-solid fa-building-shield"></i> Agency
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" id="signup-room-group">
+                        <label for="signup-room">Stream Category / Room Title</label>
+                        <input type="text" id="signup-room" class="form-control" placeholder="e.g. CS2 Ranked Grind Live">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block" style="margin-top: 10px;">Register Account</button>
+                    <p style="font-size: 0.75rem; text-align: center; margin-top: 14px; color: var(--text-secondary);">
+                        Already have an account? <a href="#" id="toggle-login" style="color: var(--primary); text-decoration: none; font-weight: 600;">Log In</a>
+                    </p>
+                </form>
+                
+
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container" id="app-container">
+        <!-- Persistent Top Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <!-- Mobile Menu Toggle Button -->
+                <button class="mobile-menu-toggle" id="mobile-menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="logo-area">
+                    <span class="logo-icon"><i class="fa-solid fa-gamepad"></i></span>
+                    <span class="logo-text">PlayGround<span class="highlight">X</span></span>
+                </div>
+                <div class="header-divider"></div>
+                <div class="role-selector-container">
+                    <span class="selector-label">Viewing Workspace As:</span>
+                    <div class="role-pills">
+                        <button class="role-pill active" data-role="agency" id="role-btn-agency">
+                            <i class="fa-solid fa-building-shield"></i> Agency
+                        </button>
+                        <button class="role-pill" data-role="manager" id="role-btn-manager">
+                            <i class="fa-solid fa-user-tie"></i> Manager
+                        </button>
+                        <button class="role-pill" data-role="creator" id="role-btn-creator">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Creator
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <!-- Live Notification Bell -->
+                <div class="notification-wrapper" id="notification-bell-btn">
+                    <div class="notification-trigger">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="notification-badge" id="noti-count">2</span>
+                    </div>
+                    <!-- Notification Dropdown -->
+                    <div class="notification-dropdown" id="notification-dropdown">
+                        <div class="dropdown-header">
+                            <h3>Notifications</h3>
+                            <button id="mark-all-read-btn">Mark all read</button>
+                        </div>
+                        <div class="notification-list" id="noti-list">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wallet Widget -->
+                <div class="wallet-pill" id="header-wallet-btn">
+                    <i class="fa-solid fa-wallet"></i>
+                    <div class="wallet-info">
+                        <span class="wallet-label" id="wallet-label-name">Diamond Agency Wallet</span>
+                        <span class="wallet-val" id="header-wallet-val">$0.00</span>
+                    </div>
+                </div>
+
+                <!-- User Profile Menu Wrapper -->
+                <div class="profile-menu-wrapper" id="profile-menu-trigger">
+                    <div class="user-profile-summary">
+                        <img id="header-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150" alt="Avatar" class="avatar-img">
+                        <div class="user-text">
+                            <h4 id="header-username">Diamond Agency</h4>
+                            <span id="header-subtitle">Master Account</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down profile-arrow"></i>
+                    </div>
+                    
+                    <!-- Dropdown Menu -->
+                    <div class="profile-dropdown" id="profile-dropdown">
+                        <button class="profile-dropdown-item" type="button" id="menu-btn-profile">
+                            <i class="fa-solid fa-user"></i>
+                            <span>My Profile</span>
+                        </button>
+                        <div class="profile-dropdown-divider"></div>
+                        <button class="profile-dropdown-item logout-item" type="button" id="menu-btn-logout">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span>Log Out</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Body Wrapper (Sidebar + Content View) -->
+        <div class="app-body">
+            <!-- Sidebar Navigation -->
+            <aside class="app-sidebar">
+                <nav class="sidebar-nav" id="sidebar-menu">
+                    <!-- Nav items injected dynamically based on active role -->
+                </nav>
+                <div class="sidebar-footer">
+                    <p class="sidebar-version">v1.4.0 (Beta)</p>
+                    <p class="sidebar-copyright">© 2026 PlayGroundX Inc.</p>
+                </div>
+            </aside>
+
+            <!-- Scrollable Content Viewport -->
+            <main class="app-content" id="app-viewport">
+                <!-- Screen Content Injected Dynamically by app.js -->
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL: Invite Manager -->
+    <div class="modal-overlay" id="invite-manager-modal">
+        <div class="modal-box" style="max-width: 420px; border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 20px 40px rgba(0,0,0,0.5); padding: 20px; background: #161424;">
+            <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 10px; margin-bottom: 14px;">
+                <h2 style="display: flex; align-items: center; gap: 8px; font-size: 1.1rem;"><i class="fa-solid fa-envelope" style="color: var(--primary);"></i> Invite Manager</h2>
+                <button class="modal-close" onclick="closeModal('invite-manager-modal')">&times;</button>
+            </div>
+            <div class="modal-body" style="padding: 0;">
+                <form id="invite-manager-form">
+                    <div class="form-group" style="margin-bottom: 10px;">
+                        <label for="invite-mgr-name" style="margin-bottom: 4px;">Full Name</label>
+                        <input type="text" id="invite-mgr-name" class="form-control" placeholder="e.g. Mike Recruiter" required style="height: 34px; font-size: 0.8rem;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 10px;">
+                        <label for="invite-mgr-email" style="margin-bottom: 4px;">Email Address</label>
+                        <input type="email" id="invite-mgr-email" class="form-control" placeholder="name@playgroundx.com" required style="height: 34px; font-size: 0.8rem;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 10px;">
+                        <label for="invite-mgr-username" style="margin-bottom: 4px;">Username (optional)</label>
+                        <input type="text" id="invite-mgr-username" class="form-control" placeholder="e.g. mikerecruiter" style="height: 34px; font-size: 0.8rem;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 10px;">
+                        <label for="invite-mgr-commission" style="margin-bottom: 4px;">Commission Percentage (%)</label>
+                        <input type="number" id="invite-mgr-commission" class="form-control" min="0" max="100" value="20" required style="height: 34px; font-size: 0.8rem;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="invite-mgr-notes" style="margin-bottom: 4px;">Notes (optional)</label>
+                        <textarea id="invite-mgr-notes" class="form-control" placeholder="Add invitation notes here..." style="font-size: 0.8rem; resize: vertical; min-height: 60px; padding: 6px 10px; background: rgba(0,0,0,0.2); border: 1px solid var(--card-border); color: var(--text-main); border-radius: var(--border-radius-sm); width: 100%; box-sizing: border-box;"></textarea>
+                    </div>
+                    
+                    <div class="modal-footer" style="margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; gap: 10px; justify-content: flex-end; padding-bottom: 0;">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('invite-manager-modal')" style="padding: 8px 16px; font-size: 0.8rem;">Cancel</button>
+                        <button type="submit" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.8rem; font-weight: 600;">Send Invitation</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 1: Partnership Proposal (Recruitment) -->
+    <div class="modal-overlay" id="recruit-modal">
+        <div class="modal-box modal-lg" style="max-width: 560px; border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 20px 40px rgba(0,0,0,0.5); padding: 0;">
+            <form id="recruit-form" style="display: flex; flex-direction: column; max-height: 90vh; margin: 0; width: 100%;">
+                <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.05); padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; background: #171526;">
+                    <h2 style="display: flex; align-items: center; gap: 8px; font-size: 1.1rem; margin: 0; font-family: 'Outfit', sans-serif;"><i class="fa-solid fa-handshake" style="color: var(--primary);"></i> Send Partnership Proposal</h2>
+                    <button type="button" class="modal-close" onclick="closeModal('recruit-modal')" style="background: none; border: none; font-size: 1.8rem; color: var(--text-secondary); cursor: pointer; line-height: 1;">&times;</button>
+                </div>
+                <div class="modal-body" style="padding: 16px 20px; overflow-y: auto; flex: 1;">
+                    
+                    <!-- SECTION 1 — Creator Selection -->
+                    <div class="modal-form-section" style="padding-bottom: 8px; margin-bottom: 8px;">
+                        <div class="section-title" style="margin-bottom: 6px;">
+                            <span>1</span> Creator Selection
+                        </div>
+                        
+                        <!-- Existing Creator Dropdown -->
+                        <div class="form-group" id="group-existing-creator" style="margin-bottom: 0;">
+                            <label for="creator-search-input" style="margin-bottom: 4px;">Select Creator Profile</label>
+                            <div class="searchable-dropdown">
+                                <div style="position: relative;">
+                                    <input type="text" class="form-control select-search-input" id="creator-search-input" placeholder="Search by name, username or email..." autocomplete="off" style="padding-right: 32px; height: 34px; font-size: 0.8rem;">
+                                    <i class="fa-solid fa-magnifying-glass" style="position: absolute; right: 10px; top: 10px; color: var(--text-muted); font-size: 0.75rem;"></i>
+                                </div>
+                                <input type="hidden" id="recruit-target-select" value="">
+                                <div class="dropdown-list-panel" id="creator-dropdown-list">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 2 — Management Assignment -->
+                    <div class="modal-form-section" id="section-management-assignment" style="padding-bottom: 8px; margin-bottom: 8px;">
+                        <div class="section-title" style="margin-bottom: 6px;">
+                            <span>2</span> Management Assignment
+                        </div>
+                        
+                        <div class="form-group" style="margin-bottom: 8px;">
+                            <label style="margin-bottom: 4px;">Recruitment Model</label>
+                            <div class="pill-radio-group">
+                                <label class="pill-radio-item active" id="assign-direct-label" style="padding: 6px 10px; font-size: 0.75rem;">
+                                    <input type="radio" name="assign-mgr-type" value="direct" checked style="display: none;">
+                                    Direct Creator (No Manager)
+                                </label>
+                                <label class="pill-radio-item" id="assign-manager-label" style="padding: 6px 10px; font-size: 0.75rem;">
+                                    <input type="radio" name="assign-mgr-type" value="assign" style="display: none;">
+                                    Assign Manager
+                                </label>
+                            </div>
+                            <p style="font-size: 0.68rem; color: var(--text-secondary); margin-top: 3px;" id="assign-helper-text">Creator will work directly under Diamond Agency.</p>
+                        </div>
+
+                        <!-- Assign Manager Dropdown -->
+                        <div class="form-group" id="group-assign-manager" style="display: none; margin-bottom: 0;">
+                            <label for="manager-search-input" style="margin-bottom: 4px;">Select Recruiter / Manager</label>
+                            <div class="searchable-dropdown">
+                                <div style="position: relative;">
+                                    <input type="text" class="form-control select-search-input" id="manager-search-input" placeholder="Search managers by name..." autocomplete="off" style="padding-right: 32px; height: 34px; font-size: 0.8rem;">
+                                    <i class="fa-solid fa-magnifying-glass" style="position: absolute; right: 10px; top: 10px; color: var(--text-muted); font-size: 0.75rem;"></i>
+                                </div>
+                                <input type="hidden" id="recruit-manager-assign-select" value="none">
+                                <div class="dropdown-list-panel" id="manager-dropdown-list">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 3 — Revenue Split -->
+                    <div class="modal-form-section" style="padding-bottom: 8px; margin-bottom: 8px;">
+                        <div class="section-title" style="margin-bottom: 6px;">
+                            <span>3</span> Revenue Distribution
+                        </div>
+                        
+                        <div class="form-group" style="margin-bottom: 8px;">
+                            <label style="margin-bottom: 4px;">Select Split Preset</label>
+                            <div class="preset-pill-group" style="grid-template-columns: repeat(2, 1fr); gap: 8px;">
+                                <button type="button" class="preset-pill active" data-preset="default" style="padding: 6px; font-size: 0.75rem;">
+                                    <strong>Default Split</strong>
+                                    <span>10 / 20 / 70</span>
+                                </button>
+                                <button type="button" class="preset-pill" data-preset="custom" style="padding: 6px; font-size: 0.75rem;">
+                                    <strong>Custom Split</strong>
+                                    <span>Adjust Sliders</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="split-sliders-container" id="custom-sliders-container" style="display: none; margin-bottom: 8px;">
+                            <!-- Agency Split -->
+                            <div class="split-input-row" id="split-row-agency" style="margin-bottom: 6px;">
+                                <div class="split-meta" style="margin-bottom: 2px;">
+                                    <span class="split-name" style="font-size: 0.75rem;"><i class="fa-solid fa-building-shield"></i> Agency Commission</span>
+                                    <span class="split-percent-display" id="agency-split-val" style="font-size: 0.75rem;">10%</span>
+                                </div>
+                                <input type="range" id="recruit-split-agency" min="0" max="100" value="10" class="split-slider" style="height: 4px;">
+                            </div>
+
+                            <!-- Manager Split -->
+                            <div class="split-input-row" id="split-row-manager" style="margin-bottom: 6px;">
+                                <div class="split-meta" style="margin-bottom: 2px;">
+                                    <span class="split-name" style="font-size: 0.75rem;"><i class="fa-solid fa-user-tie"></i> Manager Commission</span>
+                                    <span class="split-percent-display" id="manager-split-val" style="font-size: 0.75rem;">20%</span>
+                                </div>
+                                <input type="range" id="recruit-split-manager" min="0" max="100" value="20" class="split-slider" style="height: 4px;">
+                            </div>
+
+                            <!-- Creator Split -->
+                            <div class="split-input-row" id="split-row-creator" style="margin-bottom: 0;">
+                                <div class="split-meta" style="margin-bottom: 2px;">
+                                    <span class="split-name" style="font-size: 0.75rem;"><i class="fa-solid fa-wand-magic-sparkles"></i> Creator Share</span>
+                                    <span class="split-percent-display" id="creator-split-val" style="font-size: 0.75rem;">70%</span>
+                                </div>
+                                <input type="range" id="recruit-split-creator" min="0" max="100" value="70" class="split-slider" style="height: 4px;">
+                            </div>
+                        </div>
+
+                        <!-- Split Bar Visualizer -->
+                        <div class="split-bar-visualizer" style="margin-top: 8px; margin-bottom: 6px; height: 16px;">
+                            <div class="split-bar-part part-agency" id="bar-agency" style="width: 10%; font-size: 0.68rem; line-height: 16px;">Agency 10%</div>
+                            <div class="split-bar-part part-manager" id="bar-manager" style="width: 20%; font-size: 0.68rem; line-height: 16px;">Manager 20%</div>
+                            <div class="split-bar-part part-creator" id="bar-creator" style="width: 70%; font-size: 0.68rem; line-height: 16px;">Creator 70%</div>
+                        </div>
+                        
+                        <div class="validation-summary" id="split-validation-msg" style="padding: 4px 8px; font-size: 0.7rem;">
+                            <i class="fa-solid fa-circle-check"></i> Total: 100% (Valid Split Structure)
+                        </div>
+                    </div>
+
+                    <!-- SECTION 4 — Partnership Summary -->
+                    <!-- SECTION 4 — Partnership Summary -->
+                    <div class="modal-form-section" style="padding-bottom: 8px; margin-bottom: 8px; border-bottom: none;">
+                        <div class="section-title" style="margin-bottom: 6px;">
+                            <span>4</span> Partnership Summary
+                        </div>
+                        
+                        <div class="live-preview-card" id="proposal-preview-card" style="padding: 10px; gap: 8px; font-size: 0.78rem; border-radius: var(--border-radius-sm);">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- SECTION 5 — Proposal Settings -->
+                    <div class="modal-form-section" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0; display: none;">
+                        <!-- Hidden under new compact SaaS flow -->
+                        <input type="checkbox" id="recruit-instant-approve" checked style="display: none;">
+                        <input type="checkbox" id="recruit-send-email" checked style="display: none;">
+                        <input type="checkbox" id="recruit-send-platform" checked style="display: none;">
+                    </div>
+                </div>
+
+                <div class="modal-footer" style="padding: 14px 20px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; gap: 10px; justify-content: flex-end; flex-shrink: 0; background: #171526; border-bottom-left-radius: var(--border-radius-lg); border-bottom-right-radius: var(--border-radius-lg);">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('recruit-modal')" style="padding: 8px 16px; font-size: 0.8rem;">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="recruit-submit-btn" style="padding: 8px 16px; font-size: 0.8rem; font-weight: 600;">Send Partnership Proposal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Transfer Creator Between Managers -->
+    <div class="modal-overlay" id="transfer-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-shuffle"></i> Transfer Creator Representation</h2>
+                <button class="modal-close" onclick="closeModal('transfer-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="transfer-form">
+                    <input type="hidden" id="transfer-creator-id">
+                    
+                    <div class="form-group">
+                        <label>Creator Name</label>
+                        <input type="text" id="transfer-creator-name" class="form-control" readonly style="background: rgba(255,255,255,0.02);">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Current Manager</label>
+                        <input type="text" id="transfer-current-mgr" class="form-control" readonly style="background: rgba(255,255,255,0.02);">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="transfer-target-mgr-select">Select Target Manager / Recruiter</label>
+                        <select id="transfer-target-mgr-select" class="form-control">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+
+                    <div class="split-setup-header">
+                        <h3>Propose New Splits</h3>
+                        <span class="info-tag">Must equal 100% total</span>
+                    </div>
+
+                    <div class="split-sliders-container">
+                        <!-- Agency Split -->
+                        <div class="split-input-row">
+                            <div class="split-meta">
+                                <span class="split-name"><i class="fa-solid fa-building-shield"></i> Agency Commission</span>
+                                <span class="split-percent-display" id="transfer-split-val-agency">10%</span>
+                            </div>
+                            <input type="range" id="transfer-split-agency" min="0" max="100" value="10" class="split-slider">
+                        </div>
+
+                        <!-- Manager Split -->
+                        <div class="split-input-row" id="transfer-split-row-manager">
+                            <div class="split-meta">
+                                <span class="split-name"><i class="fa-solid fa-user-tie"></i> Manager Commission</span>
+                                <span class="split-percent-display" id="transfer-split-val-manager">20%</span>
+                            </div>
+                            <input type="range" id="transfer-split-manager" min="0" max="100" value="20" class="split-slider">
+                        </div>
+
+                        <!-- Creator Split -->
+                        <div class="split-input-row">
+                            <div class="split-meta">
+                                <span class="split-name"><i class="fa-solid fa-wand-magic-sparkles"></i> Creator Share</span>
+                                <span class="split-percent-display" id="transfer-split-val-creator">70%</span>
+                            </div>
+                            <input type="range" id="transfer-split-creator" min="0" max="100" value="70" class="split-slider">
+                        </div>
+                    </div>
+
+                    <!-- Split Bar Visualizer -->
+                    <div class="split-bar-visualizer">
+                        <div class="split-bar-part part-agency" id="transfer-bar-agency" style="width: 10%;">Agency 10%</div>
+                        <div class="split-bar-part part-manager" id="transfer-bar-manager" style="width: 20%;">Manager 20%</div>
+                        <div class="split-bar-part part-creator" id="transfer-bar-creator" style="width: 70%;">Creator 70%</div>
+                    </div>
+                    
+                    <div class="validation-summary" id="transfer-split-validation-msg">
+                        <i class="fa-solid fa-circle-check"></i> Total: 100% (Valid Split Structure)
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('transfer-modal')">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="transfer-submit-btn">Send Transfer Proposal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Custom Confirm Dialog -->
+    <div class="modal-overlay" id="confirm-modal">
+        <div class="modal-box" style="max-width: 400px; background: #1a172e; border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 20px 40px rgba(0,0,0,0.5);">
+            <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 12px;">
+                <h2 style="font-size: 1.1rem; color: #ff4a5a; display: flex; align-items: center; gap: 8px;" id="confirm-modal-title"><i class="fa-solid fa-triangle-exclamation"></i> Confirm Action</h2>
+                <button class="modal-close" onclick="closeModal('confirm-modal')">&times;</button>
+            </div>
+            <div class="modal-body" style="padding: 16px 0;">
+                <p id="confirm-modal-message" style="font-size: 0.85rem; line-height: 1.5; color: var(--text-secondary);"></p>
+            </div>
+            <div class="modal-footer" style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px; border-top: none; padding: 0;">
+                <button type="button" class="btn btn-secondary" id="confirm-modal-cancel" style="padding: 8px 16px; font-size: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirm-modal-confirm" style="padding: 8px 16px; font-size: 0.8rem; background: #ff4a5a; color: white; border: none; border-radius: var(--border-radius-sm); cursor: pointer; transition: opacity var(--transition-speed) ease; font-weight: 600;">Yes, Proceed</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Live Room Simulator -->
+    <div class="modal-overlay" id="live-simulator-modal">
+        <div class="modal-box modal-lg">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-circle-dot live-pulse"></i> Live Stream Simulator</h2>
+                <button class="modal-close" onclick="closeModal('live-simulator-modal')">&times;</button>
+            </div>
+            <div class="modal-body simulator-body">
+                <!-- Left: Video Screen & Interactions -->
+                <div class="sim-left">
+                    <div class="video-container">
+                        <!-- Simulated stream thumbnail -->
+                        <img src="" id="sim-stream-thumb" class="video-mockup-img" alt="Stream Preview">
+                        <div class="stream-overlay-top">
+                            <span class="live-tag"><i class="fa-solid fa-eye"></i> <span id="sim-viewer-count">1.4k</span> watching</span>
+                        </div>
+                        <div class="stream-overlay-bottom">
+                            <h3 id="sim-creator-name">Bella Creator</h3>
+                            <p id="sim-room-title">Morning Vibes & Chatting! ☕</p>
+                        </div>
+                    </div>
+
+                    <div class="tipping-panel">
+                        <h3>Simulate Fan Tip</h3>
+                        <p class="panel-desc">Tip the creator to see the revenue split engine calculate and distribute the amounts to wallets in real-time.</p>
+                        <div class="tip-options">
+                            <button class="btn btn-tip" data-val="10">$10</button>
+                            <button class="btn btn-tip" data-val="50">$50</button>
+                            <button class="btn btn-tip" data-val="100">$100</button>
+                            <button class="btn btn-tip" data-val="250">$250</button>
+                            <div class="custom-tip-input">
+                                <span class="prefix">$</span>
+                                <input type="number" id="custom-tip-amount" min="1" placeholder="Custom">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-block" id="send-tip-btn">Send Live Tip & Split Revenue</button>
+                    </div>
+                </div>
+
+                <!-- Right: Agreement Split Info & Real-Time Ledger -->
+                <div class="sim-right">
+                    <div class="info-card">
+                        <h4>Active Revenue Sharing Agreement</h4>
+                        <div class="agreement-hierarchy-visual">
+                            <div class="hier-node agency" id="sim-node-agency">
+                                <span class="node-label">Agency: Diamond</span>
+                                <span class="node-pct" id="sim-pct-agency">10%</span>
+                            </div>
+                            <div class="hier-connector"></div>
+                            <div class="hier-node manager" id="sim-node-manager">
+                                <span class="node-label">Manager: Mike</span>
+                                <span class="node-pct" id="sim-pct-manager">20%</span>
+                            </div>
+                            <div class="hier-connector"></div>
+                            <div class="hier-node creator">
+                                <span class="node-label">Creator: Bella</span>
+                                <span class="node-pct" id="sim-pct-creator">70%</span>
+                            </div>
+                        </div>
+                        <div class="platform-fee-notice">
+                            <i class="fa-solid fa-circle-info"></i> PlayGroundX platform fee (20%) is deducted first. Remaining creator revenue is then split.
+                        </div>
+                    </div>
+
+                    <div class="live-ledger-section">
+                        <h4>Real-Time Split Activity</h4>
+                        <div class="ledger-list" id="sim-ledger-list">
+                            <!-- Transactions logged here in real time -->
+                            <div class="ledger-placeholder">
+                                <i class="fa-solid fa-receipt"></i>
+                                <p>Send a tip to start testing the revenue engine splits.</p>
+                            </div>
+                        </div>
+                        <div class="platform-fee-notice" style="margin-top: 10px; background: rgba(127, 90, 240, 0.05); border: 1px solid rgba(127, 90, 240, 0.15); color: #c4b5fd;">
+                            <i class="fa-solid fa-circle-question"></i> Tip: Close this simulator and select <strong>"Earnings Split Ledger"</strong> from the sidebar to view the permanent transaction database, split invoices, and revenue reports.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Payout Transaction Detail -->
+    <div class="modal-overlay" id="tx-detail-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2>Transaction Breakdown</h2>
+                <button class="modal-close" onclick="closeModal('tx-detail-modal')">&times;</button>
+            </div>
+            <div class="modal-body" id="tx-detail-content">
+                <!-- Populated dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary btn-block" onclick="closeModal('tx-detail-modal')">Close Details</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: User Profile Detail -->
+    <div class="modal-overlay" id="profile-detail-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-user-gear"></i> User Profile Details</h2>
+                <button class="modal-close" onclick="closeModal('profile-detail-modal')">&times;</button>
+            </div>
+            <div class="modal-body" id="profile-detail-content">
+                <!-- Injected dynamically based on active role profile -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary btn-block" onclick="closeModal('profile-detail-modal')">Close Profile</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Script loading -->
+    <script src="app.js"></script>
+</body>
+</html>

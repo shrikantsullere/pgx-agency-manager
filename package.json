@@ -1,0 +1,11 @@
+{
+  "name": "playgroundx-agency-manager",
+  "version": "1.0.0",
+  "description": "PlayGroundX Agency & Manager System UI Prototype",
+  "scripts": {
+    "build": "powershell -Command \"New-Item -ItemType Directory -Force -Path 'dist'; Copy-Item -Path 'index.html' -Destination 'dist/index.html'; Copy-Item -Path 'styles.css' -Destination 'dist/styles.css'; Copy-Item -Path 'app.js' -Destination 'dist/app.js'; Get-ChildItem -Path 'dist'\""
+  },
+  "dependencies": {
+    "puppeteer": "^25.2.1"
+  }
+}
